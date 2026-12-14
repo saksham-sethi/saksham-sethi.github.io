@@ -43,25 +43,38 @@
 ;
 
 
-
 /* ==========================================================================
-   Photo strip at the top of the homepage (25% of the screen height)
+   Homepage: photo strip at the very top
    ========================================================================== */
 
 .page__hero-image {
   display: block;
-  height: 55vh;
+  height: 60vh;
   min-height: 150px;
   object-fit: cover;
   object-position: center;
 }
 
-/* Keep the sidebar below the photo instead of on top of it */
+/* No top bar on the homepage: the photo starts at the top edge */
+body:has(.page__hero) {
+  padding-top: 0;
+}
+body:has(.page__hero) .masthead {
+  display: none;
+}
+
+/* Sidebar sits below the photo, lined up with "About",
+   then stays in view as you scroll */
 @media (min-width: 1024px) {
   body:has(.page__hero) .sidebar {
-    position: relative;
+    position: sticky;
+    top: 2em;
     height: auto;
     padding-top: 0;
+  }
+
+  body:has(.page__hero) .author__name {
+    margin-top: 0;
   }
 }
 
@@ -72,3 +85,5 @@ body:has(.page__hero) .author__avatar {
 body:has(.page__hero) .author__content {
   padding-left: 0;
 }
+
+
