@@ -2,12 +2,11 @@
 permalink: /
 title: "About"
 author_profile: false
-header:
-  image: profile.png
 redirect_from: 
   - /about/
   - /about.html
 ---
+<div class="home-photo"><img src="/images/profile.png" alt="Saksham Sethi"></div>
 
 My name is Saksham Sethi. I’m a first-year undergraduate at [Caltech](https://www.caltech.edu/). 
 
