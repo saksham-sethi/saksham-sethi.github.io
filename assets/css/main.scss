@@ -44,28 +44,20 @@
 
 
 /* ==========================================================================
-   Homepage: photo strip at the very top, no sidebar
+   Homepage: photo beside the intro, no sidebar, no top bar
    ========================================================================== */
 
-.page__hero-image {
-  display: block;
-  height: 60vh;
-  min-height: 150px;
-  object-fit: cover;
-  object-position: center;
-}
-
-/* No top bar on the homepage: the photo starts at the top edge */
-body:has(.page__hero) {
+/* No top bar on the homepage */
+body:has(.home-photo) {
   padding-top: 0;
 }
-body:has(.page__hero) .masthead {
+body:has(.home-photo) .masthead {
   display: none;
 }
 
-/* With no sidebar, center the text column under the photo */
+/* With no sidebar, center the text column */
 @media (min-width: 925px) {
-  body:has(.page__hero) .page {
+  body:has(.home-photo) .page {
     float: none;
     width: auto;
     max-width: 760px;
@@ -74,4 +66,34 @@ body:has(.page__hero) .masthead {
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+/* Phones: photo centered above the text */
+.home-photo {
+  width: 60%;
+  max-width: 220px;
+  margin: 0 auto 1.5em;
+}
+
+.home-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 8px;
+}
+
+/* Wider screens: photo to the right of the intro */
+@media (min-width: 768px) {
+  .home-photo {
+    float: right;
+    width: 220px;
+    margin: 0.3em 0 1em 2em;
+  }
+}
+
+/* Section headings (like "Contact") start below the photo */
+.page__content h2 {
+  clear: both;
 }
