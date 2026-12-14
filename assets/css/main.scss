@@ -41,3 +41,34 @@
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands"
 ;
+
+
+
+/* ==========================================================================
+   Photo strip at the top of the homepage (25% of the screen height)
+   ========================================================================== */
+
+.page__hero-image {
+  display: block;
+  height: 25vh;
+  min-height: 150px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Keep the sidebar below the photo instead of on top of it */
+@media (min-width: 1024px) {
+  body:has(.page__hero) .sidebar {
+    position: relative;
+    height: auto;
+    padding-top: 0;
+  }
+}
+
+/* Hide the small sidebar photo on the homepage, since the banner shows it */
+body:has(.page__hero) .author__avatar {
+  display: none;
+}
+body:has(.page__hero) .author__content {
+  padding-left: 0;
+}
