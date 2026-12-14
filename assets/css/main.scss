@@ -44,7 +44,7 @@
 
 
 /* ==========================================================================
-   Homepage: photo strip at the very top
+   Homepage: photo strip at the very top, no sidebar
    ========================================================================== */
 
 .page__hero-image {
@@ -63,27 +63,15 @@ body:has(.page__hero) .masthead {
   display: none;
 }
 
-/* Sidebar sits below the photo, lined up with "About",
-   then stays in view as you scroll */
-@media (min-width: 1024px) {
-  body:has(.page__hero) .sidebar {
-    position: sticky;
-    top: 2em;
-    height: auto;
-    padding-top: 0;
-  }
-
-  body:has(.page__hero) .author__name {
-    margin-top: 0;
+/* With no sidebar, center the text column under the photo */
+@media (min-width: 925px) {
+  body:has(.page__hero) .page {
+    float: none;
+    width: auto;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
-
-/* Hide the small sidebar photo on the homepage, since the banner shows it */
-body:has(.page__hero) .author__avatar {
-  display: none;
-}
-body:has(.page__hero) .author__content {
-  padding-left: 0;
-}
-
-
